@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4ecd8">
+  <title>Radiação, Caos e Beijo Inesperado — Notícias de Nós</title>
+  <meta name="description" content="Heróis locais, uma vilã derrotada e um beijo inesperado movimentam Ipatinga.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f4ecd8;
+      --paper-dark: #e8dec7;
+      --ink: #211f1b;
+      --muted-ink: #625b4f;
+      --rule: #373127;
+      --stamp: #a12e27;
+      --serif: "Lora", Georgia, "Times New Roman", serif;
+      --headline: "Oswald", Impact, "Arial Narrow", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(53, 42, 24, .045) .55px, transparent .75px);
+      background-size: 5px 5px;
+      font-family: var(--serif);
+    }
+
+    button, input, a { font: inherit; }
+    a { color: inherit; }
+
+    .page-shell {
+      width: min(100%, 1120px);
+      margin-inline: auto;
+      padding: 1.1rem 1rem 7.5rem;
+    }
+
+    .masthead {
+      border-top: 4px double var(--rule);
+      border-bottom: 4px double var(--rule);
+      padding: .7rem .15rem .8rem;
+      text-align: center;
+    }
+
+    .masthead-kicker {
+      margin: 0 0 .2rem;
+      color: var(--muted-ink);
+      font: 600 .62rem/1.2 var(--headline);
+      letter-spacing: .23em;
+      text-transform: uppercase;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.45rem, 10vw, 5.8rem);
+      font-weight: 700;
+      letter-spacing: -.075em;
+      line-height: .98;
+    }
+
+    .edition-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .25rem .7rem;
+      padding: .55rem .1rem .7rem;
+      border-bottom: 1px solid var(--rule);
+      color: var(--muted-ink);
+      font: 600 .65rem/1.35 var(--headline);
+      letter-spacing: .08em;
+      text-align: center;
+    }
+
+    .edition-line span + span::before {
+      content: "—";
+      margin-right: .7rem;
+      color: var(--rule);
+    }
+
+    .search-panel {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      margin: 1rem 0 1.35rem;
+      padding: .55rem .65rem;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      background: rgba(255, 255, 255, .16);
+      transition: background-color .2s ease, outline-color .2s ease;
+    }
+
+    .search-label {
+      flex: 0 0 auto;
+      color: var(--muted-ink);
+      font: 700 .68rem/1 var(--headline);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .search-panel input {
+      width: 100%;
+      min-width: 0;
+      padding: .45rem .2rem;
+      border: 0;
+      border-bottom: 1px solid #8b8170;
+      border-radius: 0;
+      outline: none;
+      color: var(--ink);
+      background: transparent;
+      font: italic .88rem var(--serif);
+    }
+
+    .search-panel input::placeholder { color: #807666; opacity: 1; }
+
+    .search-submit {
+      display: grid;
+      flex: 0 0 2.55rem;
+      width: 2.55rem;
+      height: 2.45rem;
+      place-items: center;
+      border: 1px solid var(--rule);
+      color: var(--paper);
+      background: var(--ink);
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .search-submit svg { width: 1.2rem; height: 1.2rem; }
+
+    .search-panel.is-highlighted {
+      outline: 2px solid var(--stamp);
+      outline-offset: 3px;
+      background: rgba(161, 46, 39, .055);
+    }
+
+    .search-panel.is-highlighted .search-label { color: var(--stamp); }
+
+    .search-submit.is-pulsing {
+      border-color: var(--stamp);
+      background: var(--stamp);
+      animation: search-pulse 1.05s ease-in-out infinite;
+    }
+
+    @keyframes search-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09); }
+    }
+
+    .story-topline {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      margin: 0 0 .55rem;
+      color: var(--muted-ink);
+      font: 700 .68rem/1.2 var(--headline);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .story-topline::after {
+      height: 1px;
+      flex: 1;
+      content: "";
+      background: var(--rule);
+    }
+
+    .story-title {
+      max-width: 1000px;
+      margin: 0;
+      font: 700 clamp(2.65rem, 12vw, 6.9rem)/.94 var(--headline);
+      letter-spacing: -.035em;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+
+    .story-subtitle {
+      max-width: 760px;
+      margin: .8rem 0 1.1rem;
+      color: #514a40;
+      font: italic 1rem/1.5 var(--serif);
+    }
+
+    .main-photo { margin: 0 0 1.3rem; }
+
+    .news-photo {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 5 / 4;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      background: #d9d0bd;
+      isolation: isolate;
+    }
+
+    .news-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      filter: grayscale(100%) contrast(1.12) sepia(8%);
+    }
+
+    .news-photo::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      opacity: .14;
+      background-image: radial-gradient(rgba(20, 18, 15, .8) .7px, transparent .9px);
+      background-size: 4px 4px;
+      mix-blend-mode: multiply;
+    }
+
+    figcaption {
+      margin-top: .45rem;
+      color: var(--muted-ink);
+      font: italic .72rem/1.45 var(--serif);
+    }
+
+    .article-rule {
+      height: 0;
+      margin: 1.1rem 0 1rem;
+      border: 0;
+      border-top: 3px double var(--rule);
+    }
+
+    .story-copy {
+      font: 400 .96rem/1.78 var(--serif);
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .story-copy p {
+      margin: 0 0 1.05rem;
+      break-inside: avoid;
+      orphans: 3;
+      widows: 3;
+    }
+
+    .story-copy p:first-child::first-letter {
+      float: left;
+      margin: .11rem .42rem 0 0;
+      color: var(--ink);
+      font: 700 3.65rem/.78 var(--serif);
+    }
+
+    .secret-wrap {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .secret-word {
+      display: inline;
+      padding: 0 .08em;
+      border: 0;
+      border-bottom: 2px solid var(--stamp);
+      border-radius: 0;
+      color: var(--stamp);
+      background: transparent;
+      font: 700 .98em/1.2 var(--serif);
+      letter-spacing: .07em;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      animation: quiet-glitch 4.6s steps(1, end) infinite;
+    }
+
+    .secret-word:focus-visible {
+      outline: 2px dashed var(--stamp);
+      outline-offset: 3px;
+    }
+
+    @keyframes quiet-glitch {
+      0%, 92%, 100% { text-shadow: none; transform: none; }
+      93% { text-shadow: 1px 0 rgba(161, 46, 39, .35), -1px 0 rgba(0, 0, 0, .2); }
+      94% { transform: translateX(1px); }
+      95% { transform: translateX(-.5px); text-shadow: none; }
+    }
+
+    .word-tooltip {
+      position: absolute;
+      z-index: 5;
+      top: calc(100% + .55rem);
+      left: 0;
+      width: max-content;
+      max-width: min(230px, 75vw);
+      padding: .48rem .58rem;
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      background: var(--paper);
+      font: italic .76rem/1.35 var(--serif);
+      text-align: left;
+      white-space: normal;
+    }
+
+    .word-tooltip::before {
+      position: absolute;
+      top: -.32rem;
+      left: .85rem;
+      width: .55rem;
+      height: .55rem;
+      border-top: 1px solid var(--rule);
+      border-left: 1px solid var(--rule);
+      content: "";
+      background: var(--paper);
+      transform: rotate(45deg);
+    }
+
+    .closing-note {
+      margin: 1.3rem 0 0;
+      padding: .7rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      color: var(--muted-ink);
+      font: italic .82rem/1.5 var(--serif);
+      text-align: center;
+    }
+
+    .site-footer {
+      margin-top: 1.6rem;
+      padding-top: .7rem;
+      border-top: 4px double var(--rule);
+      color: var(--muted-ink);
+      font: 600 .68rem/1.5 var(--headline);
+      letter-spacing: .04em;
+      text-align: center;
+    }
+
+    .intern {
+      position: fixed;
+      z-index: 20;
+      right: max(.65rem, env(safe-area-inset-right));
+      bottom: max(.65rem, env(safe-area-inset-bottom));
+      display: flex;
+      align-items: flex-end;
+      gap: .45rem;
+      max-width: calc(100vw - 1.3rem);
+      pointer-events: none;
+    }
+
+    /* Sprite pixel art do estagiário — proporção vertical, recortado com transparência. */
+    #estagiario {
+      display: block;
+      flex: 0 0 auto;
+      width: auto;
+      height: 132px;
+      max-width: 78px;
+      object-fit: contain;
+      object-position: center bottom;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      align-self: flex-end;
+    }
+
+    .intern-bubble:not([hidden]) {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+
+    .intern-bubble {
+      position: relative;
+      max-width: min(230px, calc(100vw - 112px));
+      margin-bottom: 1.05rem;
+      padding: .55rem .65rem;
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      background: var(--paper);
+      font: italic .78rem/1.4 var(--serif);
+      pointer-events: none;
+    }
+
+    .intern-bubble::after {
+      position: absolute;
+      right: -.32rem;
+      bottom: .45rem;
+      width: .55rem;
+      height: .55rem;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      content: "";
+      background: var(--paper);
+      transform: rotate(-45deg);
+    }
+
+    [hidden] { display: none !important; }
+
+    .noscript-note {
+      margin: .55rem 0;
+      color: var(--muted-ink);
+      font: italic .75rem var(--serif);
+      text-align: center;
+    }
+
+    @media (min-width: 700px) {
+      .page-shell { padding: 1.65rem 2.5rem 8rem; }
+      .search-panel { margin: 1.25rem 0 1.7rem; }
+      .story-subtitle { font-size: 1.1rem; }
+      .news-photo { aspect-ratio: 5 / 4; }
+      .story-copy {
+        column-count: 2;
+        column-gap: 2.2rem;
+        column-rule: 1px solid rgba(55, 49, 39, .65);
+        font-size: 1rem;
+      }
+      #estagiario { height: 168px; max-width: 94px; }
+      .intern-bubble { font-size: .82rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header>
+      <div class="masthead">
+        <p class="masthead-kicker">Jornal independente · Edição especial</p>
+        <h1>Notícias de Nós</h1>
+      </div>
+      <div class="edition-line" aria-label="Informações da edição">
+        <span>EDIÇÃO Nº 1</span>
+        <span>28 DE DEZEMBRO DE 2026</span>
+        <span>PREÇO: R$ 0,50</span>
+      </div>
+    </header>
+
+    <nav class="search-panel" id="searchPanel" aria-label="Busca do jornal">
+      <span class="search-label">BUSCA</span>
+      <input id="searchInput" type="search" placeholder="Digite a palavra encontrada..." autocomplete="off" aria-label="Palavra para busca">
+      <!-- O link é real: a navegação continua funcionando mesmo se o JavaScript estiver desativado. -->
+      <a class="search-submit" id="searchLink" href="casa.html" aria-label="Abrir a próxima página" title="Buscar / abrir próxima página">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.6"></circle>
+          <path d="m16 16 5 5"></path>
+        </svg>
+      </a>
+    </nav>
+    <noscript><p class="noscript-note">A lupa abre a próxima página. Algumas pistas interativas precisam do JavaScript ativado.</p></noscript>
+
+    <main>
+      <article>
+        <p class="story-topline">Reportagem especial</p>
+        <h2 class="story-title">Radiação, Caos e Beijo Inesperado Chocam a Cidade</h2>
+        <p class="story-subtitle">Os heróis Binturong-Man e Guará-Fantasma, durante uma intensa batalha contra a vilã Esperança-Nuclear, acabam se beijando sem querer após um salto desajeitado do Guará.</p>
+
+        <figure class="main-photo">
+          <!-- FOTO ATUALIZADA: imagem enviada em 22/12/2026, armazenada em assets/reportagem-amor.webp. -->
+          <div class="news-photo">
+            <img src="assets/reportagem-amor.webp"
+                 alt="Binturong-Man e Guará-Fantasma aparecem em um beijo inesperado durante o flagrante registrado na avenida."
+                 fetchpriority="high">
+          </div>
+          <figcaption>O flagrante inesperado entre Binturong-Man e Guará-Fantasma movimentou a avenida de Ipatinga.</figcaption>
+        </figure>
+
+        <hr class="article-rule">
+
+        <section class="story-copy" aria-label="Texto da reportagem">
+          <!-- TEXTO: parágrafo 1 -->
+          <p>Durante uma patrulha vespertina dos heróis locais de Ipatinga, Binturong-Man e Guará-Fantasma, a recente fugitiva da cadeia Esperança-Nuclear, em toda a sua fúria, disparou esferas radioativas contra a dupla e contra qualquer casal apaixonado que visse pela frente. Porém, com a agilidade impressionante do Guará e a inteligência tática do Binturong, a vilã foi rapidamente derrotada.</p>
+
+          <!-- TEXTO: parágrafo 2 -->
+          <p>Mas, logo após a vitória, algo incomum aconteceu: ao tentar se aproximar do parceiro para comemorar, o Guará saltou rápido demais, perdeu o equilíbrio e acabou o beijando. O momento inesperado fez com que a avenida inteira se enchesse de flashes das câmeras dos moradores e fotógrafos de plantão.</p>
+
+          <!-- TEXTO: parágrafo 3 -->
+          <p>Esperança-Nuclear, em choque, solitária e derrotada, começou a se contorcer, já amarrada, ao perceber que seu plano de separá-los apenas os uniu ainda mais. Logo após o ocorrido, o Guará saltou rapidamente rumo ao sul da cidade, enquanto o Binturong tentou manter sua tradicional postura séria. No entanto, sabemos muito bem que, por baixo das máscaras, ambos estavam completamente vermelhos, afinal, nossa equipe capturou o exato segundo do beijo.</p>
+
+          <!-- TEXTO: parágrafo 4 -->
+          <p>Entre os moradores da região, as opiniões se dividem: civis como Dona Ângela afirmam que “já imaginavam que os dois tinham um caso”, enquanto outros, como Katarina, criticaram dizendo que “a dupla foi assanhada demais em plena luz do dia”. No fim das contas, apesar da radiação e do caos, foi o <span class="secret-wrap"><button class="secret-word" id="secretWord" type="button" data-keyword="AMOR" aria-describedby="secretTooltip" aria-expanded="false">AMOR</button><span class="word-tooltip" id="secretTooltip" role="status" hidden>essa palavra é uma chave.</span></span> que preencheu as ruas da pequena Ipatinga.</p>
+        </section>
+
+        <p class="closing-note">Notícia em desenvolvimento — a redação segue acompanhando os heróis de Ipatinga.</p>
+      </article>
+    </main>
+
+    <footer class="site-footer">Notícias de Nós — nem tudo aqui é notícia.</footer>
+  </div>
+
+  <aside class="intern" aria-label="Estagiário do jornal">
+    <div class="intern-bubble" id="internBubble" role="status" aria-live="polite" hidden></div>
+    <!-- Personagem pixel art do estagiário; arquivo em assets/. -->
+    <img id="estagiario" src="assets/estagiario-pixel.png" alt="Estagiário em pixel art, com cabelo prateado e sobretudo vermelho">
+  </aside>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const secretWord = document.getElementById('secretWord');
+      const tooltip = document.getElementById('secretTooltip');
+      const searchPanel = document.getElementById('searchPanel');
+      const searchInput = document.getElementById('searchInput');
+      const searchLink = document.getElementById('searchLink');
+      const internBubble = document.getElementById('internBubble');
+
+      if (!secretWord || !tooltip || !searchPanel || !searchInput || !searchLink || !internBubble) {
+        console.error('[Notícias de Nós] Não foi possível iniciar as pistas: elemento ausente.');
+        return;
+      }
+
+      const keyword = (secretWord.dataset.keyword || secretWord.textContent || 'AMOR').trim().toLocaleUpperCase('pt-BR');
+      let tapCount = 0;
+      let isTyping = false;
+      let idleTimer = null;
+      let followUpTimer = null;
+      let typingTimer = null;
+      let inputPollTimer = null;
+      let lastObservedInput = searchInput.value;
+      let idleHintAlreadyShown = false;
+      let readyHintAlreadyShown = false;
+
+      function sayAsIntern(message) {
+        internBubble.textContent = message;
+        internBubble.hidden = false;
+        internBubble.removeAttribute('hidden');
+        internBubble.style.display = 'block';
+        internBubble.style.visibility = 'visible';
+        internBubble.style.opacity = '1';
+        internBubble.setAttribute('data-speaking', 'true');
+      }
+
+      function clearHints() {
+        window.clearTimeout(idleTimer);
+        window.clearTimeout(followUpTimer);
+      }
+
+      // Aceita minúsculas, espaços acidentais, acentos e pontuação do teclado móvel.
+      function normalize(value) {
+        return String(value || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLocaleUpperCase('pt-BR')
+          .replace(/[^A-Z0-9]/g, '');
+      }
+
+      function scheduleIdleHint() {
+        if (tapCount === 0 || tapCount >= 2 || idleHintAlreadyShown) return;
+        window.clearTimeout(idleTimer);
+        idleTimer = window.setTimeout(() => {
+          idleHintAlreadyShown = true;
+          sayAsIntern('Psst, chefe... essa palavra em vermelho tá pedindo uma manchete. Não vai deixar passar, né?');
+        }, 20000);
+      }
+
+      function registerActivity() {
+        if (tapCount > 0 && tapCount < 2) scheduleIdleHint();
+      }
+
+      document.addEventListener('pointerdown', registerActivity, true);
+      document.addEventListener('keydown', registerActivity, true);
+      document.addEventListener('scroll', registerActivity, { passive: true });
+
+      function scheduleFollowUpHint() {
+        window.clearTimeout(followUpTimer);
+        followUpTimer = window.setTimeout(() => {
+          if (normalize(searchInput.value) === keyword) {
+            sayAsIntern('E aí, chefe? Vai deixar esse furo esfriar? A lupa tá logo ali.');
+          }
+        }, 15000);
+      }
+
+      function keywordReady(source) {
+        window.clearTimeout(idleTimer);
+        idleHintAlreadyShown = true;
+        tapCount = Math.max(tapCount, 2);
+        searchPanel.classList.add('is-highlighted');
+        searchLink.classList.add('is-pulsing');
+        searchLink.setAttribute('aria-label', 'Abrir a próxima página — busca pronta');
+
+        if (!readyHintAlreadyShown) {
+          readyHintAlreadyShown = true;
+          if (source === 'manual') {
+            sayAsIntern('Olha só... palavra encontrada. Gosto de gente que sabe farejar uma boa história. Agora é só apertar a lupa.');
+          } else {
+            sayAsIntern('Heh. Faro de repórter afiado! A palavra já tá na busca. Agora manda a lupa trabalhar.');
+          }
+        }
+        scheduleFollowUpHint();
+      }
+
+      function typeKeyword(index) {
+        searchInput.value = keyword.slice(0, index);
+        lastObservedInput = searchInput.value;
+        if (index < keyword.length) {
+          typingTimer = window.setTimeout(() => typeKeyword(index + 1), 80);
+          return;
+        }
+        isTyping = false;
+        keywordReady('automatic');
+      }
+
+      secretWord.addEventListener('click', () => {
+        if (tapCount >= 2 || isTyping) return;
+        tapCount += 1;
+
+        if (tapCount === 1) {
+          tooltip.hidden = false;
+          secretWord.setAttribute('aria-expanded', 'true');
+          scheduleIdleHint();
+          return;
+        }
+
+        window.clearTimeout(idleTimer);
+        window.clearTimeout(followUpTimer);
+        tooltip.hidden = true;
+        secretWord.setAttribute('aria-expanded', 'false');
+        searchPanel.classList.add('is-highlighted');
+        searchLink.classList.remove('is-pulsing');
+        searchInput.value = '';
+        lastObservedInput = '';
+        isTyping = true;
+        readyHintAlreadyShown = false;
+        searchPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        typeKeyword(1);
+      });
+
+      function handleSearchInput() {
+        if (isTyping) return;
+        lastObservedInput = searchInput.value;
+        const typed = normalize(searchInput.value);
+
+        if (typed === keyword) {
+          window.clearTimeout(idleTimer);
+          if (!readyHintAlreadyShown) keywordReady('manual');
+          return;
+        }
+
+        window.clearTimeout(followUpTimer);
+        searchLink.classList.remove('is-pulsing');
+        readyHintAlreadyShown = false;
+        if (searchInput.value.trim() === '') {
+          searchPanel.classList.remove('is-highlighted');
+        }
+      }
+
+      // Evento principal: igual à versão de prévia que já funcionou no celular.
+      searchInput.addEventListener('input', handleSearchInput);
+      // Fallbacks para colagem, autocorreção e teclados com composição de texto.
+      searchInput.addEventListener('change', handleSearchInput);
+      searchInput.addEventListener('keyup', handleSearchInput);
+      searchInput.addEventListener('search', handleSearchInput);
+      searchInput.addEventListener('compositionend', handleSearchInput);
+      searchInput.addEventListener('paste', () => window.setTimeout(handleSearchInput, 0));
+
+      // Alguns teclados Android/WebViews atualizam o valor antes de emitir o evento esperado.
+      // Enquanto o campo está focado, conferimos o valor como rede de segurança.
+      searchInput.addEventListener('focus', () => {
+        window.clearInterval(inputPollTimer);
+        lastObservedInput = searchInput.value;
+        inputPollTimer = window.setInterval(() => {
+          if (searchInput.value !== lastObservedInput) handleSearchInput();
+        }, 180);
+      });
+      searchInput.addEventListener('blur', () => {
+        handleSearchInput();
+        window.clearInterval(inputPollTimer);
+        inputPollTimer = null;
+      });
+
+      searchLink.addEventListener('click', () => {
+        clearHints();
+        window.clearTimeout(typingTimer);
+        window.clearInterval(inputPollTimer);
+      });
+    })();
+  </script>
+</body>
+</html>
